@@ -160,7 +160,6 @@ Do nothing if `lsp-ui-mode' is active and `lsp-ui-sideline-enable' is non-nil."
   :init
   ;; fix non-prefix "s-t" key error.
   (define-key global-map (kbd "s-t") (make-sparse-keymap))
-  ;; (global-set-key (kbd "s-t p") 'sdcv-search-pointer)
 
   :config
   (when IS-WINDOWS
@@ -298,5 +297,87 @@ Do nothing if `lsp-ui-mode' is active and `lsp-ui-sideline-enable' is non-nil."
 ;;                   (newline))
 ;;               (insert (format-time-string "[%F %T.%3N] "))))))
 ;; (advice-add 'message :before 'my/ad-timestamp-message)
+
+
+(use-package ratex
+  :load-path "~/workspace/ratex.el/lisp"
+  ;; :disabled t
+  :defer 5
+  :config
+  (setq ratex-backend-root "~/workspace/ratex.el/")
+  (setq ratex-render-color "yellow")
+  (setq ratex-edit-preview 'minibuffer)
+  ;; (ratex-setup)
+)
+
+(use-package lexdb-ui
+  :load-path "~/workspace/lexdb"        ; 用 straight/quelpa 则换成对应 recipe
+  :demand t
+  :init
+  ;; 词典配置（按自己的库改）
+  (setq lexdb-dictionaries
+        '((:id ldoce :type ldoce :name "朗文当代"
+           :db-file "~/dicts/LDOCE6.db" :audio-dir "~/dicts/audio/" :priority 1)
+          (:id oald :type oald :name "牛津双解"
+           :db-file "~/dicts/OALD4_EC.db" :priority 2)
+          ;; (:id ode :type ode :name "牛津英语"
+          ;;  :db-file "~/dicts/ODE_Living_Online.db" :priority 3)
+          ))
+  :config
+  (require 'lexdb-ldoce)
+  (require 'lexdb-oald)
+  ;; (require 'lexdb-ode)
+  (lexdb-init)
+
+  (setq lexdb-ui-translation-display 'below)
+
+  ;; ---- evil 键绑定：只在 evil 的 normal/motion/visual 状态下覆盖 lexdb-mode ----
+  (with-eval-after-load 'evil
+    (evil-define-key '(normal motion visual) lexdb-mode-map
+      ;; 基础操作
+      (kbd "q")   #'quit-window
+      (kbd "s")   #'lexdb-search
+      (kbd "RET") #'push-button
+      ;; 义项导航
+      (kbd "]s")  #'lexdb-next-sense
+      (kbd "[s")  #'lexdb-prev-sense
+      ;; 词条（同形词）导航
+      (kbd "]e")  #'lexdb-next-entry
+      (kbd "[e")  #'lexdb-prev-entry
+      ;; 按钮
+      (kbd "TAB")       #'forward-button
+      (kbd "") #'backward-button
+      ;; 义项跳转
+      (kbd "gs") #'lexdb-goto-sense-prompt
+      (kbd "1") (lambda () (interactive) (lexdb-goto-sense "1"))
+      (kbd "2") (lambda () (interactive) (lexdb-goto-sense "2"))
+      (kbd "3") (lambda () (interactive) (lexdb-goto-sense "3"))
+      (kbd "4") (lambda () (interactive) (lexdb-goto-sense "4"))
+      (kbd "5") (lambda () (interactive) (lexdb-goto-sense "5"))
+      (kbd "6") (lambda () (interactive) (lexdb-goto-sense "6"))
+      (kbd "7") (lambda () (interactive) (lexdb-goto-sense "7"))
+      (kbd "8") (lambda () (interactive) (lexdb-goto-sense "8"))
+      (kbd "9") (lambda () (interactive) (lexdb-goto-sense "9"))
+      ;; 折叠
+      (kbd "zr") #'lexdb-ui-expand-all
+      (kbd "zm") #'lexdb-ui-collapse-all
+      ;; 音频
+      (kbd "C-c C-c") #'lexdb-ui-play-audio-at-point
+      ;; 翻译
+      (kbd "t") #'lexdb-ui-peek-translation
+      ;; 历史导航
+      (kbd "H") #'lexdb-history-back
+      (kbd "L") #'lexdb-history-forward
+      ;; 词典切换
+      (kbd "gd") #'lexdb-ui-switch-dict
+      (kbd "]d") #'lexdb-ui-next-dict
+      (kbd "[d") #'lexdb-ui-prev-dict
+      (kbd "M-1") (lambda () (interactive) (lexdb-ui-switch-dict-by-number 1))
+      (kbd "M-2") (lambda () (interactive) (lexdb-ui-switch-dict-by-number 2))
+      (kbd "M-3") (lambda () (interactive) (lexdb-ui-switch-dict-by-number 3))
+      (kbd "M-4") (lambda () (interactive) (lexdb-ui-switch-dict-by-number 4))
+      (kbd "M-5") (lambda () (interactive) (lexdb-ui-switch-dict-by-number 5))))
+
+  :bind ("C-c d" . lexdb-search))
 
 (provide 'init-tools)
