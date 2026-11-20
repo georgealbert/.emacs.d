@@ -86,6 +86,9 @@
   ;; 绑定到 ' 键
   (evil-define-key 'normal 'global "'" 'my/counsel-evil-goto-mark)
 
+  ;; for neomacs on macOS, meta key is missing.
+  (evil-define-key 'normal 'global (kbd ", x") 'execute-extended-command)
+
   ;; github.com/redguardtoo/.emacs.d/lisp/init-evil.el
   ;; specify major mode uses Evil (vim) NORMAL state or EMACS original state.
   ;; You may delete this setup to use Evil NORMAL state always.
@@ -127,7 +130,8 @@
                (ivy-occur-grep-mode . normal)
 
                (messages-buffer-mode . normal)
-               (js2-error-buffer-mode . emacs)))
+               (js2-error-buffer-mode . emacs)
+               (lexdb-mode . normal)))
     (evil-set-initial-state (car p) (cdr p)))
   )
 
