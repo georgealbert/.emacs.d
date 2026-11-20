@@ -1,22 +1,5 @@
 ;;; init-ui-theme.el -*- lexical-binding: t; no-byte-compile: t; -*-
 
-
-;; (use-package emacs
-;;   :init
-;;   :disabled t
-;;   ;; Add all your customizations prior to loading the themes
-;;   (setq ;; modus-themes-italic-constructs t
-;;         modus-themes-bold-constructs nil
-;;         ;; modus-themes-region '(bg-only no-extend)
-;;         ;; modus-themes-hl-line '(underline accented)
-;;         modus-themes-hl-line '(underline intense)
-;;         )
-;;   :config
-;;   ;; Load the theme of your choice:
-;;   (load-theme 'deeper-blue)
-;;   ;; (load-theme 'modus-vivendi)
-;;   )
-
 (use-package doom-themes
   :config
   (add-to-list 'custom-theme-load-path (expand-file-name "~/.emacs.d/theme"))
@@ -25,13 +8,7 @@
         doom-themes-enable-bold nil
         doom-themes-enable-italic t)
 
-  ;; 在load-theme之前设置，让modeline更亮一点，
-  ;; (setq doom-deeper-blue-brighter-modeline nil)
-
   (load-theme 'doom-deeper-blue t)
-  ;; (load-theme 'doom-bluloco-dark t)
-  ;; (load-theme 'doom-acario-light t)
-  ;; (load-theme 'leuven t)
  
   ;; org-mode的序号带颜色显示
   (doom-themes-org-config)
@@ -84,19 +61,8 @@
   ;; 去掉后就只有文件名会变成红色.
   (setq doom-modeline-buffer-state-icon nil)
   :config
-  ;; (setq display-time-day-and-date t)
-  ;; (setq display-time-format "%Y-%m-%d %a %H:%M")
-  ;; (setq display-time-format "%-m月%-d日 %a %H:%M")
-  ;; (setq display-time-default-load-average nil)
-  
-  ;; 在modeline显示时间
-  ;; (display-time)
-  
   ;; 列号是从0开始的。
   (column-number-mode +1)
-  
-  ;; 在modeline显示buffer或文件的大小
-  ;; (size-indication-mode +1) 
   )
 
 (provide 'init-ui-theme)
