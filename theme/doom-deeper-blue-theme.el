@@ -138,7 +138,7 @@ determine the exact padding."
 
    ((line-number &override) :foreground base4)
    ;; ((line-number-current-line &override) :foreground "#51afef")
-   ((line-number-current-line &override) :foreground highlight :weight 'bold)
+   ((line-number-current-line &override) :foreground highlight :background (doom-lighten bg 0.25) :weight 'bold)
    ;; ((line-number-current-line &override) :foreground fg)
 
    (font-lock-comment-face
